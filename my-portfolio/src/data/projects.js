@@ -86,4 +86,20 @@ export const projectsData = [
     borderHover: "hover:border-rose-400/50",
     badgeStyle: "bg-rose-500/15 text-rose-200 border-rose-500/30",
   },
+  {
+    id: "blogify",
+    number: "06",
+    title: "Blogify",
+    subtitle: "Modern Publishing & Blogging Platform",
+    themeKey: "blogify",
+    description:
+      "A sleek full-featured blogging platform built for creating, managing, and discovering articles with a clean editorial layout and responsive reading experience.",
+    technologies: ["React", "JavaScript", "Tailwind CSS"],
+    image: "/images/projects/blogify.jpg",
+    githubUrl: "https://github.com/rajsingh65145-a11y/Portfolio",
+    liveUrl: "https://blogging-5pzv.onrender.com/",
+    accentGradient: "from-rose-400 via-fuchsia-500 to-pink-400",
+    borderHover: "hover:border-fuchsia-500/50",
+    badgeStyle: "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30",
+  },
 ];
