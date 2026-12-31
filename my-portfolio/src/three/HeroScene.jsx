@@ -40,27 +40,27 @@ function HeroScene() {
     // TorusKnotGeometry ek futuristic twisted 3D shape banata hai
     const geometry = new THREE.TorusKnotGeometry(1.4, 0.38, 128, 32);
     const material = new THREE.MeshStandardMaterial({
-      color: 0xa78bfa, // Lavender primary 3D color
-      emissive: 0x343a46, // Subtle Graphite depth emissive
-      emissiveIntensity: 0.15,
-      roughness: 0.3,
-      metalness: 0.55,
+      color: 0x41644a, // Forest Green primary 3D color
+      emissive: 0x26352a, // Subtle Deep Olive depth emissive
+      emissiveIntensity: 0.18,
+      roughness: 0.32,
+      metalness: 0.48,
       wireframe: false,
     });
     const torusKnot = new THREE.Mesh(geometry, material);
     scene.add(torusKnot);
 
-    // 5. LIGHTS: Silver Mist, Lavender aur Ice Grey roshni taaki 3D depth aur shine dikhe
-    const ambientLight = new THREE.AmbientLight(0xf5f5f5, 1.5);
+    // 5. LIGHTS: Light Mint aur Sage Green roshni taaki natural 3D depth aur shine dikhe
+    const ambientLight = new THREE.AmbientLight(0xdce8d4, 1.5);
     scene.add(ambientLight);
 
-    const lavenderLight = new THREE.PointLight(0xa78bfa, 35, 50);
-    lavenderLight.position.set(6, 6, 6);
-    scene.add(lavenderLight);
+    const sageLight = new THREE.PointLight(0xa5b99c, 35, 50);
+    sageLight.position.set(6, 6, 6);
+    scene.add(sageLight);
 
-    const iceGreyLight = new THREE.PointLight(0xd9dde5, 28, 50);
-    iceGreyLight.position.set(-6, -6, 4);
-    scene.add(iceGreyLight);
+    const mintLight = new THREE.PointLight(0xdce8d4, 26, 50);
+    mintLight.position.set(-6, -6, 4);
+    scene.add(mintLight);
 
     // 6. ANIMATION LOOP (60 FPS Smooth Rotation + Floating Effect)
     let animationFrameId;

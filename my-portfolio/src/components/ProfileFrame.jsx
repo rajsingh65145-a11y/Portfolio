@@ -43,24 +43,24 @@ function ProfileFrame() {
           transformStyle: "preserve-3d",
         }}
       >
-        {/* 1. Ambient Lavender & Ice Grey Back Glow */}
-        <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#A78BFA]/35 via-[#D9DDE5]/50 to-transparent blur-2xl pointer-events-none" />
+        {/* 1. Ambient Forest Green & Soft Mint Back Glow */}
+        <div className="absolute inset-6 rounded-full bg-[#E4EBDD]/45 blur-2xl pointer-events-none" />
 
         {/* 2. Outer Animated Dashed Cyber Ring */}
         <div
-          className="absolute inset-0 rounded-full border border-dashed border-[#A78BFA]/45 animate-spin pointer-events-none"
+          className="absolute inset-0 rounded-full border border-dashed border-[#41644A]/45 animate-spin pointer-events-none"
           style={{ animationDuration: "24s" }}
         />
 
         {/* 3. Middle Counter-Rotating Accent Ring */}
         <div
-          className="absolute inset-4 rounded-full border border-[#D9DDE5] border-t-[#A78BFA] border-b-[#343A46]/40 animate-spin pointer-events-none"
+          className="absolute inset-4 rounded-full border border-[#E4EBDD]/70 border-t-[#41644A] border-b-[#26352A]/50 animate-spin pointer-events-none"
           style={{ animationDuration: "16s", animationDirection: "reverse" }}
         />
 
         {/* 4. Inner Glowing Frame Border */}
-        <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-gradient-to-br from-[#A78BFA] via-[#D9DDE5] to-[#343A46] shadow-2xl shadow-[#A78BFA]/25">
-          <div className="w-full h-full rounded-full overflow-hidden bg-[#D9DDE5]/40 relative flex items-center justify-center border-2 border-[#F5F5F5]">
+        <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-[#41644A] shadow-lg shadow-[#26352A]/15">
+          <div className="w-full h-full rounded-full overflow-hidden bg-[#E4EBDD] relative flex items-center justify-center border-2 border-[#E4EBDD]">
             {!imageError ? (
               <img
                 src={personalInfo.profileImage}
@@ -70,55 +70,55 @@ function ProfileFrame() {
               />
             ) : (
               /* Graceful Fallback agar public/images/profile.jpg abhi nahi mili */
-              <div className="flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-[#D9DDE5]/60 to-[#F5F5F5] w-full h-full">
-                <div className="w-16 h-16 rounded-2xl bg-[#A78BFA]/20 border border-[#A78BFA]/45 flex items-center justify-center mb-3 text-[#343A46]">
+              <div className="flex flex-col items-center justify-center text-center p-6 bg-[#E4EBDD] w-full h-full">
+                <div className="w-16 h-16 rounded-2xl bg-[#B9C6B0]/50 border border-[#41644A]/35 flex items-center justify-center mb-3 text-[#41644A]">
                   <UserCheck className="w-8 h-8" />
                 </div>
-                <span className="text-sm font-bold text-[#343A46] tracking-wide">
+                <span className="text-sm font-bold text-[#26352A] tracking-wide">
                   {personalInfo.name}
                 </span>
-                <span className="text-[11px] font-mono text-[#A78BFA] mt-1">
+                <span className="text-[11px] font-mono text-[#41644A] mt-1">
                   Add photo at:
                 </span>
-                <code className="text-[10px] font-mono text-[#343A46]/80 bg-[#F5F5F5] px-2 py-0.5 rounded border border-[#D9DDE5] mt-1">
+                <code className="text-[10px] font-mono text-[#26352A] bg-[#B9C6B0]/40 px-2 py-0.5 rounded border border-[#41644A]/25 mt-1">
                   public/images/profile.jpg
                 </code>
               </div>
             )}
 
             {/* Subtle inner vignette overlay for cinematic blend */}
-            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-[#F5F5F5]/40 pointer-events-none" />
+            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-[#26352A]/15 pointer-events-none" />
           </div>
         </div>
 
         {/* 5. Floating 3D Depth Tech Badges Around Portrait */}
         <div
-          className="absolute -top-2 right-4 sm:right-6 px-3 py-1.5 rounded-xl bg-[#F5F5F5]/95 border border-[#D9DDE5] text-xs font-mono text-[#343A46] flex items-center gap-1.5 shadow-lg shadow-[#343A46]/10 backdrop-blur-md"
+          className="absolute -top-2 right-4 sm:right-6 px-3 py-1.5 rounded-xl bg-[#E4EBDD]/95 border border-[#41644A]/30 text-xs font-mono text-[#26352A] flex items-center gap-1.5 shadow-md shadow-[#26352A]/10 backdrop-blur-md"
           style={{ transform: "translateZ(35px)" }}
         >
-          <Code2 className="w-3.5 h-3.5 text-[#A78BFA]" />
+          <Code2 className="w-3.5 h-3.5 text-[#41644A]" />
           <span>React Dev</span>
         </div>
 
         <div
-          className="absolute bottom-8 -left-2 sm:left-0 px-3 py-1.5 rounded-xl bg-[#F5F5F5]/95 border border-[#D9DDE5] text-xs font-mono text-[#343A46] flex items-center gap-1.5 shadow-lg shadow-[#343A46]/10 backdrop-blur-md"
+          className="absolute bottom-8 -left-2 sm:left-0 px-3 py-1.5 rounded-xl bg-[#E4EBDD]/95 border border-[#41644A]/30 text-xs font-mono text-[#26352A] flex items-center gap-1.5 shadow-md shadow-[#26352A]/10 backdrop-blur-md"
           style={{ transform: "translateZ(40px)" }}
         >
-          <Cpu className="w-3.5 h-3.5 text-[#A78BFA]" />
+          <Cpu className="w-3.5 h-3.5 text-[#41644A]" />
           <span>3D Web UI</span>
         </div>
 
         {/* 6. Bottom Status Pill */}
         <div
-          className="absolute -bottom-3 px-4 py-1.5 rounded-full bg-[#F5F5F5]/95 border border-[#A78BFA]/50 text-xs font-medium text-[#343A46] flex items-center gap-2 shadow-xl shadow-[#343A46]/10 backdrop-blur-md"
+          className="absolute -bottom-3 px-4 py-1.5 rounded-full bg-[#E4EBDD]/95 border border-[#41644A]/40 text-xs font-medium text-[#26352A] flex items-center gap-2 shadow-md shadow-[#26352A]/15 backdrop-blur-md"
           style={{ transform: "translateZ(45px)" }}
         >
-          <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
-          <span className="w-2 h-2 rounded-full bg-[#A78BFA] -ml-4" />
-          <span className="text-[11px] font-mono tracking-wide text-[#343A46]">
+          <span className="w-2 h-2 rounded-full bg-[#41644A] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#41644A] -ml-4" />
+          <span className="text-[11px] font-mono tracking-wide text-[#26352A]">
             Open to Work
           </span>
-          <Sparkles className="w-3 h-3 text-[#A78BFA]" />
+          <Sparkles className="w-3 h-3 text-[#41644A]" />
         </div>
       </div>
     </div>

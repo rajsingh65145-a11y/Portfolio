@@ -1,122 +1,251 @@
-import { useState } from "react";
-import { Sparkles, CheckCircle2, Cpu } from "lucide-react";
-import { skillsData } from "../data/skills";
+import { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { Sparkles, ChevronDown, Code2, Server } from "lucide-react";
+import { skillCategories } from "../data/skills";
 
-// Har skill ke liye custom crisp SVG emblem taaki koi external icon error na aaye
-function SkillIcon({ id }) {
+// Official technology logos / icons styled strictly within the portfolio palette
+function TechLogo({ id }) {
   switch (id) {
     case "html":
-      return <span className="font-mono font-extrabold text-sm">&lt;/&gt;</span>;
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3z" />
+          <path d="M8.5 8h7l-.3 3H9l.3 3 2.7.8 2.7-.8.2-2" />
+        </svg>
+      );
     case "css":
-      return <span className="font-mono font-extrabold text-sm">{`{ # }`}</span>;
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3z" />
+          <path d="M8 8h8l-3.5 3.5h3l-.5 3.5-3 1-3-1-.2-1.5" />
+        </svg>
+      );
     case "javascript":
-      return <span className="font-mono font-extrabold text-sm">JS</span>;
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M10.5 11.5v4.2a1.8 1.8 0 0 1-3.3 1" />
+          <path d="M16.5 12a1.8 1.8 0 0 0-3 .3c-.3.9.4 1.5 1.5 1.9 1.2.4 1.8 1 1.5 2a1.9 1.9 0 0 1-3.3.5" />
+        </svg>
+      );
     case "react":
       return (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.2" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="4" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)" />
+        </svg>
+      );
+    case "typescript":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M7.5 11h5" />
+          <path d="M10 11v6.5" />
+          <path d="M17 12a1.7 1.7 0 0 0-2.8.3c-.3.8.4 1.4 1.4 1.8 1.1.4 1.7.9 1.4 1.9a1.8 1.8 0 0 1-3 .5" />
         </svg>
       );
     case "tailwind":
       return (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
         </svg>
       );
     case "nodejs":
-      return <Cpu className="w-5 h-5" />;
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" />
+          <path d="M9.5 14.5v-5l5 5v-5" />
+        </svg>
+      );
+    case "mongodb":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3c3.5 3.8 5 7.4 5 10.6 0 3.2-2.1 5.6-5 6.9-2.9-1.3-5-3.7-5-6.9C7 10.4 8.5 6.8 12 3z" />
+          <path d="M12 8v13" />
+        </svg>
+      );
+    case "express":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3.5 12h7.5c0-2.5-1.6-4-3.7-4-2.2 0-3.8 1.8-3.8 4.2 0 2.5 1.6 4.3 4 4.3 1.3 0 2.4-.5 3.1-1.3" />
+          <path d="M14 8.5l6.5 7.5" />
+          <path d="M20.5 8.5L14 16" />
+        </svg>
+      );
+    case "postgresql":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="6" rx="7" ry="3" />
+          <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+          <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+        </svg>
+      );
+    case "nextjs":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 15.5v-7l7.5 9.5" />
+          <path d="M15 8.5v4" />
+        </svg>
+      );
+    case "redis":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 4l8 3.5-8 3.5-8-3.5L12 4z" />
+          <path d="M4 12l8 3.5 8-3.5" />
+          <path d="M4 16.5L12 20l8-3.5" />
+        </svg>
+      );
+    case "docker":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 13h15.5c1.5 0 2.5-.8 3-2-1-.6-2.2-.5-3 .1-.3-1.1-1-1.9-1.8-2.4" />
+          <path d="M3 13c.5 4 3.5 6.5 8.5 6.5 4.8 0 8.2-2.6 9.5-7" />
+          <rect x="6" y="9.5" width="2.5" height="2" />
+          <rect x="9.5" y="9.5" width="2.5" height="2" />
+          <rect x="13" y="9.5" width="2.5" height="2" />
+          <rect x="9.5" y="6.5" width="2.5" height="2" />
+        </svg>
+      );
     default:
-      return <Sparkles className="w-5 h-5" />;
+      return <Sparkles className="w-6 h-6" />;
   }
 }
 
-// Individual 3D Tilt Skill Card Component
-function SkillCard({ skill }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const isLearning = skill.status === "Learning";
+function SkillCategoryPanel({ category, isExpanded, onToggle }) {
+  const gridRef = useRef(null);
+  const CategoryIcon = category.id === "frontend" ? Code2 : Server;
+  const gridColsClass =
+    category.id === "frontend"
+      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-6"
+      : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7";
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -7;
-    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 7;
-    setTilt({ x: rotateX, y: rotateY });
-  };
+  useEffect(() => {
+    if (!isExpanded || !gridRef.current) return;
 
-  const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gridRef.current.querySelectorAll(".skill-card-item");
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 16, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.35,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform",
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [isExpanded]);
 
   return (
     <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ perspective: "900px" }}
-      className="h-full"
+      className={`group rounded-2xl bg-[#E4EBDD] border transition-all duration-300 overflow-hidden ${
+        isExpanded
+          ? "border-[#41644A] shadow-md shadow-[#26352A]/15"
+          : "border-[#41644A]/25 hover:border-[#41644A] shadow-sm shadow-[#26352A]/10 hover:-translate-y-0.5"
+      }`}
     >
+      {/* Top Forest Green Accent Strip */}
       <div
-        style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transformStyle: "preserve-3d",
-        }}
-        className={`group relative h-full rounded-2xl p-6 bg-[#D9DDE5]/45 border transition-all duration-200 backdrop-blur-md flex flex-col justify-between overflow-hidden shadow-sm shadow-[#343A46]/5 ${
-          isLearning
-            ? "border-[#A78BFA]/65 hover:border-[#A78BFA] shadow-lg shadow-[#A78BFA]/15"
-            : "border-[#D9DDE5] hover:border-[#A78BFA]/70"
+        className={`h-1 w-full bg-[#41644A] transition-opacity duration-300 ${
+          isExpanded ? "opacity-100" : "opacity-65 group-hover:opacity-100"
         }`}
+      />
+
+      {/* Interactive Category Header Button */}
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isExpanded}
+        aria-controls={`skills-panel-${category.id}`}
+        className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#41644A]"
       >
-        {/* Top Gradient Accent Bar */}
-        <div
-          className={`
-            absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${skill.accent} opacity-75 group-hover:opacity-100 transition-opacity
-          `}
-        />
-
-        <div>
-          {/* Card Header: Icon + Floating Status Label */}
-          <div className="flex items-center justify-between gap-3 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#A78BFA]/20 to-[#D9DDE5]/60 border border-[#A78BFA]/45 flex items-center justify-center text-[#343A46] group-hover:scale-110 group-hover:border-[#A78BFA] transition-all">
-              <SkillIcon id={skill.id} />
-            </div>
-
-            {isLearning ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#A78BFA]/20 border border-[#A78BFA]/55 text-[#343A46]">
-                <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
-                <span className="w-2 h-2 rounded-full bg-[#A78BFA] -ml-3.5" />
-                {skill.badge}
-              </span>
-            ) : (
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-[#F5F5F5] border border-[#D9DDE5] text-[#343A46]/75">
-                {skill.badge}
-              </span>
-            )}
+        <div className="flex items-center gap-4 min-w-0">
+          <div
+            className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 ${
+              isExpanded
+                ? "bg-[#41644A] border-[#41644A] text-[#E4EBDD] scale-105"
+                : "bg-[#B9C6B0]/45 border-[#41644A]/25 text-[#41644A] group-hover:border-[#41644A]"
+            }`}
+          >
+            <CategoryIcon className="w-5 h-5" />
           </div>
 
-          {/* Skill Title & Description */}
-          <h3 className="text-xl font-bold text-[#343A46] mb-2 group-hover:text-[#A78BFA] transition-colors">
-            {skill.name}
-          </h3>
-
-          <p className="text-sm text-[#343A46]/75 leading-relaxed mb-6">
-            {skill.description}
-          </p>
+          <div className="min-w-0">
+            <h3 className="text-lg sm:text-xl font-bold text-[#26352A] group-hover:text-[#41644A] transition-colors truncate">
+              {category.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#26352A]/80 mt-0.5 line-clamp-2">
+              {category.subtitle}
+            </p>
+          </div>
         </div>
 
-        {/* Bottom Practical Highlights Pills */}
-        <div className="pt-4 border-t border-[#343A46]/15 flex flex-wrap gap-2">
-          {skill.highlights.map((item) => (
-            <span
-              key={item}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F5F5F5] border border-[#D9DDE5] text-xs font-mono text-[#343A46] group-hover:border-[#A78BFA]/50 transition-colors"
-            >
-              <CheckCircle2 className="w-3 h-3 text-[#A78BFA] shrink-0" />
-              {item}
-            </span>
-          ))}
+        {/* Right: Count Pill + Animated Expand/Collapse Indicator */}
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="hidden sm:inline-flex px-3 py-1 rounded-full text-xs font-mono bg-[#B9C6B0]/45 border border-[#41644A]/25 text-[#26352A]">
+            {category.countLabel}
+          </span>
+
+          <div
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300 ${
+              isExpanded
+                ? "bg-[#41644A] border-[#41644A] text-[#E4EBDD]"
+                : "bg-[#B9C6B0]/45 border-[#41644A]/25 text-[#26352A] group-hover:border-[#41644A]"
+            }`}
+          >
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-300 ${
+                isExpanded ? "rotate-180 text-[#E4EBDD]" : "rotate-0"
+              }`}
+            />
+          </div>
+        </div>
+      </button>
+
+      {/* Smooth Expandable Skill Cards Grid */}
+      <div
+        id={`skills-panel-${category.id}`}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          isExpanded
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div
+            ref={gridRef}
+            className="px-5 sm:px-6 pb-6 pt-4 border-t border-[#41644A]/20"
+          >
+            <div className={`grid ${gridColsClass} gap-3.5`}>
+              {category.skills.map((skill) => (
+                <div
+                  key={skill.id}
+                  className="skill-card-item group/card rounded-xl p-4 bg-[#B9C6B0]/35 border border-[#41644A]/20 hover:border-[#41644A] hover:bg-[#B9C6B0]/55 hover:-translate-y-1 hover:scale-[1.03] transition-all duration-200 flex flex-col items-center justify-center text-center gap-2.5"
+                >
+                  <div className="w-11 h-11 rounded-lg bg-[#E4EBDD] border border-[#41644A]/25 flex items-center justify-center text-[#26352A] group-hover/card:text-[#41644A] group-hover/card:border-[#41644A] group-hover/card:scale-110 transition-all duration-200">
+                    <TechLogo id={skill.id} />
+                  </div>
+                  <span className="text-xs sm:text-sm font-semibold font-mono text-[#26352A] leading-tight">
+                    {skill.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -124,38 +253,49 @@ function SkillCard({ skill }) {
 }
 
 function Skills() {
+  const [expandedCategory, setExpandedCategory] = useState(null);
+
+  const handleToggle = (categoryId) => {
+    setExpandedCategory((prev) => (prev === categoryId ? null : categoryId));
+  };
+
   return (
     <section
       id="skills"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#F5F5F5] border-t border-[#D9DDE5] overflow-hidden"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#B9C6B0] border-t border-[#41644A]/20 overflow-hidden"
     >
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#A78BFA]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#E4EBDD]/30 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/45 text-[#343A46] text-xs font-mono mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E4EBDD] border border-[#41644A]/30 text-[#26352A] text-xs font-mono mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#41644A]" />
             <span>Technical Arsenal</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#343A46]">
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#26352A]">
             My{" "}
-            <span className="bg-gradient-to-r from-[#343A46] via-[#A78BFA] to-[#343A46] bg-clip-text text-transparent">
+            <span className="text-[#41644A]">
               Skills & Stack
             </span>
           </h2>
 
-          <p className="mt-4 text-[#343A46]/75 text-sm sm:text-base max-w-2xl">
-            Technologies I use to build responsive, interactive web applications—along with what I am currently learning next.
+          <p className="mt-4 text-[#26352A]/85 text-sm sm:text-base max-w-2xl">
+            Explore my core frontend and backend technologies—select a category below to inspect the stack.
           </p>
         </div>
 
-        {/* 6 Interactive 3D Skill Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillsData.map((skill) => (
-            <SkillCard key={skill.id} skill={skill} />
+        {/* Interactive Two-Category Stack */}
+        <div className="max-w-5xl mx-auto flex flex-col gap-5">
+          {skillCategories.map((category) => (
+            <SkillCategoryPanel
+              key={category.id}
+              category={category}
+              isExpanded={expandedCategory === category.id}
+              onToggle={() => handleToggle(category.id)}
+            />
           ))}
         </div>
       </div>

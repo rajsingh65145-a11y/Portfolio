@@ -313,13 +313,13 @@ function ProjectDetailsModal({
       <div
         ref={backdropRef}
         onClick={handleClose}
-        className="absolute inset-0 bg-[#343A46]/50 backdrop-blur-md"
+        className="absolute inset-0 bg-[#26352A]/60 backdrop-blur-md"
       />
 
       {/* Expanded Project Details Container */}
       <div
         ref={dialogRef}
-        className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-3xl bg-[#F5F5F5] border border-[#D9DDE5] shadow-2xl shadow-[#343A46]/25"
+        className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-3xl bg-[#B9C6B0] border border-[#41644A]/35 shadow-xl shadow-[#26352A]/25"
       >
         {/* Top Accent Strip */}
         <div
@@ -327,9 +327,9 @@ function ProjectDetailsModal({
         />
 
         {/* Sticky Top Bar with Project Badge & Close Button */}
-        <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-8 py-4 bg-[#F5F5F5]/90 backdrop-blur-md border-b border-[#D9DDE5]">
+        <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-8 py-4 bg-[#41644A] backdrop-blur-md border-b border-[#26352A]/20">
           <div className="flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-[#D9DDE5]/60 border border-[#A78BFA]/45 text-xs font-mono font-bold text-[#343A46]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#E4EBDD] border border-[#E4EBDD] text-xs font-mono font-bold text-[#26352A]">
               #{project.number}
             </span>
             <span
@@ -343,7 +343,7 @@ function ProjectDetailsModal({
             type="button"
             onClick={handleClose}
             aria-label="Close project details"
-            className="p-2 rounded-xl bg-[#D9DDE5]/60 border border-[#D9DDE5] text-[#343A46] hover:bg-[#343A46] hover:text-[#F5F5F5] hover:border-[#343A46] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
+            className="p-2 rounded-xl bg-[#E4EBDD] border border-[#E4EBDD] text-[#26352A] hover:bg-[#B9C6B0] hover:border-[#B9C6B0] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E4EBDD]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -356,11 +356,11 @@ function ProjectDetailsModal({
             <div className="modal-stagger">
               <h3
                 id="modal-project-title"
-                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#343A46]"
+                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#26352A]"
               >
                 {project.title}
               </h3>
-              <p className="mt-2 text-sm sm:text-base text-[#343A46]/80 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-[#26352A]/85 leading-relaxed">
                 {project.description}
               </p>
             </div>
@@ -368,7 +368,7 @@ function ProjectDetailsModal({
             {/* Project Preview Image / Artwork */}
             <div
               ref={previewRef}
-              className="modal-stagger relative h-56 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden border border-[#D9DDE5] bg-[#D9DDE5]/40 shadow-lg shadow-[#343A46]/10"
+              className="modal-stagger relative h-56 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden border border-[#41644A]/30 bg-[#E4EBDD] shadow-md shadow-[#26352A]/10"
             >
               {!imgError && project.image ? (
                 <img
@@ -394,7 +394,7 @@ function ProjectDetailsModal({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-mono font-semibold bg-[#343A46] text-[#F5F5F5] hover:bg-[#A78BFA] hover:text-[#343A46] transition-all shadow-md shadow-[#343A46]/20 hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-mono font-semibold bg-[#41644A] text-[#E4EBDD] hover:bg-[#26352A] transition-all shadow-sm hover:-translate-y-0.5"
                 >
                   <span>Live Demo</span>
                   <ExternalLink className="w-4 h-4" />
@@ -405,7 +405,7 @@ function ProjectDetailsModal({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-mono font-semibold bg-[#D9DDE5]/60 hover:bg-[#A78BFA]/20 text-[#343A46] border border-[#D9DDE5] hover:border-[#A78BFA] transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-mono font-semibold bg-[#E4EBDD] hover:bg-[#E4EBDD]/80 text-[#26352A] border border-[#41644A]/30 hover:border-[#41644A] transition-all hover:-translate-y-0.5"
                 >
                   <GitHubIcon />
                   <span>GitHub Repository</span>
@@ -416,22 +416,22 @@ function ProjectDetailsModal({
 
           {/* Overview & Problem It Solves */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="modal-stagger p-5 rounded-2xl bg-[#D9DDE5]/45 border border-[#D9DDE5]">
-              <div className="flex items-center gap-2 text-[#343A46] font-mono text-xs uppercase tracking-wider mb-2.5">
-                <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+            <div className="modal-stagger p-5 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20">
+              <div className="flex items-center gap-2 text-[#41644A] font-mono text-xs uppercase tracking-wider mb-2.5">
+                <Sparkles className="w-4 h-4 text-[#41644A]" />
                 <span>Project Overview</span>
               </div>
-              <p className="text-sm text-[#343A46]/80 leading-relaxed">
+              <p className="text-sm text-[#26352A]/85 leading-relaxed">
                 {details.overview || project.description}
               </p>
             </div>
 
-            <div className="modal-stagger p-5 rounded-2xl bg-[#D9DDE5]/45 border border-[#D9DDE5]">
-              <div className="flex items-center gap-2 text-[#343A46] font-mono text-xs uppercase tracking-wider mb-2.5">
-                <Target className="w-4 h-4 text-[#A78BFA]" />
+            <div className="modal-stagger p-5 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20">
+              <div className="flex items-center gap-2 text-[#41644A] font-mono text-xs uppercase tracking-wider mb-2.5">
+                <Target className="w-4 h-4 text-[#41644A]" />
                 <span>Problem It Solves</span>
               </div>
-              <p className="text-sm text-[#343A46]/80 leading-relaxed">
+              <p className="text-sm text-[#26352A]/85 leading-relaxed">
                 {details.problem}
               </p>
             </div>
@@ -439,18 +439,18 @@ function ProjectDetailsModal({
 
           {/* Key Features */}
           {details.features && details.features.length > 0 && (
-            <div className="modal-stagger p-5 sm:p-6 rounded-2xl bg-[#D9DDE5]/45 border border-[#D9DDE5]">
-              <div className="flex items-center gap-2 text-[#343A46] font-mono text-xs uppercase tracking-wider mb-4">
-                <Layers className="w-4 h-4 text-[#A78BFA]" />
+            <div className="modal-stagger p-5 sm:p-6 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20">
+              <div className="flex items-center gap-2 text-[#41644A] font-mono text-xs uppercase tracking-wider mb-4">
+                <Layers className="w-4 h-4 text-[#41644A]" />
                 <span>Key Features</span>
               </div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {details.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-2.5 text-sm text-[#343A46]"
+                    className="flex items-start gap-2.5 text-sm text-[#26352A]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#41644A] shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{feature}</span>
                   </li>
                 ))}
@@ -460,16 +460,16 @@ function ProjectDetailsModal({
 
           {/* Technologies Used */}
           <div className="modal-stagger">
-            <p className="text-xs font-mono uppercase tracking-wider text-[#343A46] mb-3">
+            <p className="text-xs font-mono uppercase tracking-wider text-[#26352A] mb-3">
               Technologies Used
             </p>
             <div className="flex flex-wrap gap-2.5">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="modal-tech-tag inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#D9DDE5]/50 border border-[#D9DDE5] text-xs font-mono text-[#343A46] hover:border-[#A78BFA] hover:-translate-y-0.5 transition-all cursor-default"
+                  className="modal-tech-tag inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E4EBDD] border border-[#41644A]/25 text-xs font-mono text-[#26352A] hover:border-[#41644A] hover:-translate-y-0.5 transition-all cursor-default"
                 >
-                  <Code2 className="w-3.5 h-3.5 text-[#A78BFA]" />
+                  <Code2 className="w-3.5 h-3.5 text-[#41644A]" />
                   {tech}
                 </span>
               ))}
@@ -478,40 +478,40 @@ function ProjectDetailsModal({
 
           {/* My Role & Challenges */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="modal-stagger p-5 rounded-2xl bg-[#D9DDE5]/45 border border-[#D9DDE5]">
-              <div className="flex items-center gap-2 text-[#343A46] font-mono text-xs uppercase tracking-wider mb-2.5">
-                <Wrench className="w-4 h-4 text-[#A78BFA]" />
+            <div className="modal-stagger p-5 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20">
+              <div className="flex items-center gap-2 text-[#41644A] font-mono text-xs uppercase tracking-wider mb-2.5">
+                <Wrench className="w-4 h-4 text-[#41644A]" />
                 <span>My Role / Implementation</span>
               </div>
-              <p className="text-sm text-[#343A46]/80 leading-relaxed">
+              <p className="text-sm text-[#26352A]/85 leading-relaxed">
                 {details.role}
               </p>
             </div>
 
-            <div className="modal-stagger p-5 rounded-2xl bg-[#D9DDE5]/45 border border-[#D9DDE5]">
-              <div className="flex items-center gap-2 text-[#343A46] font-mono text-xs uppercase tracking-wider mb-2.5">
-                <Lightbulb className="w-4 h-4 text-[#A78BFA]" />
+            <div className="modal-stagger p-5 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20">
+              <div className="flex items-center gap-2 text-[#41644A] font-mono text-xs uppercase tracking-wider mb-2.5">
+                <Lightbulb className="w-4 h-4 text-[#41644A]" />
                 <span>Challenges &amp; Solutions</span>
               </div>
-              <p className="text-sm text-[#343A46]/80 leading-relaxed">
+              <p className="text-sm text-[#26352A]/85 leading-relaxed">
                 {details.challenges}
               </p>
             </div>
           </div>
 
           {/* Previous / Next Project Navigation */}
-          <div className="modal-stagger pt-5 border-t border-[#D9DDE5] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="modal-stagger pt-5 border-t border-[#41644A]/20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onSelectProject(prevProject)}
-              className="group flex items-center gap-3 px-4 py-3 rounded-xl bg-[#D9DDE5]/50 border border-[#D9DDE5] hover:border-[#A78BFA] text-left transition-all cursor-pointer"
+              className="group flex items-center gap-3 px-4 py-3 rounded-xl bg-[#E4EBDD] border border-[#41644A]/25 hover:border-[#41644A] text-left transition-all cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4 text-[#A78BFA] group-hover:-translate-x-0.5 transition-transform shrink-0" />
+              <ChevronLeft className="w-4 h-4 text-[#41644A] group-hover:-translate-x-0.5 transition-transform shrink-0" />
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#343A46]/70">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#26352A]/70">
                   Previous Project
                 </p>
-                <p className="text-sm font-bold text-[#343A46] group-hover:text-[#A78BFA] transition-colors">
+                <p className="text-sm font-bold text-[#26352A] group-hover:text-[#41644A] transition-colors">
                   {prevProject.title}
                 </p>
               </div>
@@ -520,17 +520,17 @@ function ProjectDetailsModal({
             <button
               type="button"
               onClick={() => onSelectProject(nextProject)}
-              className="group flex items-center justify-between sm:justify-end gap-3 px-4 py-3 rounded-xl bg-[#D9DDE5]/50 border border-[#D9DDE5] hover:border-[#A78BFA] text-right transition-all cursor-pointer"
+              className="group flex items-center justify-between sm:justify-end gap-3 px-4 py-3 rounded-xl bg-[#E4EBDD] border border-[#41644A]/25 hover:border-[#41644A] text-right transition-all cursor-pointer"
             >
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#343A46]/70">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#26352A]/70">
                   Next Project
                 </p>
-                <p className="text-sm font-bold text-[#343A46] group-hover:text-[#A78BFA] transition-colors">
+                <p className="text-sm font-bold text-[#26352A] group-hover:text-[#41644A] transition-colors">
                   {nextProject.title}
                 </p>
               </div>
-              <ChevronRight className="w-4 h-4 text-[#A78BFA] group-hover:translate-x-0.5 transition-transform shrink-0" />
+              <ChevronRight className="w-4 h-4 text-[#41644A] group-hover:translate-x-0.5 transition-transform shrink-0" />
             </button>
           </div>
         </div>
