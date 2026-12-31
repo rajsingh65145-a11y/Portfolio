@@ -50,7 +50,7 @@ function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-[#FFF5E9]/90 backdrop-blur-md border-b border-[#FF8066]/35 py-3 shadow-lg shadow-[#D94F30]/10"
+          ? "bg-[#F5F5F5]/90 backdrop-blur-md border-b border-[#D9DDE5] py-3 shadow-lg shadow-[#343A46]/5"
           : "bg-transparent py-5"
       }`}
     >
@@ -63,23 +63,23 @@ function Navbar() {
           <a
             href="#home"
             onClick={() => handleLinkClick("home")}
-            className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30] rounded-lg"
+            className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] rounded-lg"
           >
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FF8066]/20 to-[#D94F30]/15 border border-[#FF8066]/50 flex items-center justify-center group-hover:border-[#D94F30] transition-colors">
-              <Terminal className="w-4 h-4 text-[#D94F30]" />
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#A78BFA]/20 to-[#D9DDE5]/60 border border-[#A78BFA]/50 flex items-center justify-center group-hover:border-[#A78BFA] transition-colors">
+              <Terminal className="w-4 h-4 text-[#A78BFA]" />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm sm:text-base font-bold tracking-wider text-[#2B110B] group-hover:text-[#D94F30] transition-colors">
+              <span className="text-sm sm:text-base font-bold tracking-wider text-[#343A46] group-hover:text-[#A78BFA] transition-colors">
                 {personalInfo.brandName}
               </span>
-              <span className="text-[10px] text-[#6E3224] font-mono tracking-widest uppercase">
+              <span className="text-[10px] text-[#343A46]/70 font-mono tracking-widest uppercase">
                 {personalInfo.name}
               </span>
             </div>
           </a>
 
           {/* Center: Desktop Navigation Links */}
-          <ul className="hidden md:flex items-center gap-1 bg-[#FFF9F2]/85 border border-[#FF8066]/35 rounded-full px-2 py-1.5 backdrop-blur-sm">
+          <ul className="hidden md:flex items-center gap-1 bg-[#D9DDE5]/55 border border-[#D9DDE5] rounded-full px-2 py-1.5 backdrop-blur-sm">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -87,10 +87,10 @@ function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => handleLinkClick(link.id)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30] ${
+                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] ${
                       isActive
-                        ? "bg-[#D94F30]/15 text-[#D94F30] border border-[#D94F30]/35 shadow-sm"
-                        : "text-[#6E3224] hover:text-[#2B110B] hover:bg-[#FF8066]/15 border border-transparent"
+                        ? "bg-[#A78BFA]/20 text-[#343A46] border border-[#A78BFA]/60 shadow-sm"
+                        : "text-[#343A46]/75 hover:text-[#343A46] hover:bg-[#F5F5F5]/80 border border-transparent"
                     }`}
                   >
                     {link.label}
@@ -105,7 +105,7 @@ function Navbar() {
             <a
               href="#contact"
               onClick={() => handleLinkClick("contact")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#D94F30] to-[#FF8066] text-[#FFF5E9] hover:opacity-95 transition-all shadow-md shadow-[#D94F30]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#343A46] text-[#F5F5F5] hover:bg-[#A78BFA] hover:text-[#343A46] transition-all shadow-md shadow-[#343A46]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -118,7 +118,7 @@ function Navbar() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="md:hidden p-2.5 rounded-xl bg-[#FFF9F2] border border-[#FF8066]/40 text-[#2B110B] hover:text-[#D94F30] hover:border-[#D94F30]/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30]"
+            className="md:hidden p-2.5 rounded-xl bg-[#D9DDE5]/70 border border-[#D9DDE5] text-[#343A46] hover:text-[#A78BFA] hover:border-[#A78BFA]/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
           >
             {isMobileMenuOpen ? (
               <X className="w-5 h-5" />
@@ -130,7 +130,7 @@ function Navbar() {
 
         {/* Responsive Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#FFF9F2]/95 border border-[#FF8066]/40 backdrop-blur-xl shadow-2xl shadow-[#D94F30]/10">
+          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#F5F5F5]/95 border border-[#D9DDE5] backdrop-blur-xl shadow-2xl shadow-[#343A46]/10">
             <ul className="flex flex-col space-y-1.5">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
@@ -141,8 +141,8 @@ function Navbar() {
                       onClick={() => handleLinkClick(link.id)}
                       className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-[#D94F30]/15 text-[#D94F30] border border-[#D94F30]/35"
-                          : "text-[#6E3224] hover:bg-[#FF8066]/15 hover:text-[#2B110B]"
+                          ? "bg-[#A78BFA]/20 text-[#343A46] border border-[#A78BFA]/50"
+                          : "text-[#343A46]/75 hover:bg-[#D9DDE5]/60 hover:text-[#343A46]"
                       }`}
                     >
                       {link.label}
@@ -151,11 +151,11 @@ function Navbar() {
                 );
               })}
             </ul>
-            <div className="mt-4 pt-3 border-t border-[#FF8066]/25">
+            <div className="mt-4 pt-3 border-t border-[#D9DDE5]">
               <a
                 href="#contact"
                 onClick={() => handleLinkClick("contact")}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#D94F30] to-[#FF8066] text-[#FFF5E9] shadow-md shadow-[#D94F30]/20"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#343A46] text-[#F5F5F5] hover:bg-[#A78BFA] hover:text-[#343A46] shadow-md shadow-[#343A46]/15"
               >
                 <span>Contact Me</span>
                 <ArrowUpRight className="w-4 h-4" />

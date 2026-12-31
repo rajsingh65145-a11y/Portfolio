@@ -5,20 +5,20 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (    
-    <footer className="bg-[#FFF5E9] border-t border-[#FF8066]/30 py-12 px-4 sm:px-6 lg:px-8 text-[#6E3224]">
+    <footer className="bg-[#F5F5F5] border-t border-[#D9DDE5] py-12 px-4 sm:px-6 lg:px-8 text-[#343A46]/75">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         {/* Left: Brand Identity */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
           <a
             href="#home"
-            className="inline-flex items-center gap-2.5 text-[#2B110B] font-bold tracking-wider hover:text-[#D94F30] transition-colors"
+            className="inline-flex items-center gap-2.5 text-[#343A46] font-bold tracking-wider hover:text-[#A78BFA] transition-colors"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#FF8066]/15 border border-[#FF8066]/50 flex items-center justify-center">
-              <Terminal className="w-4 h-4 text-[#D94F30]" />
+            <div className="w-8 h-8 rounded-lg bg-[#A78BFA]/15 border border-[#A78BFA]/45 flex items-center justify-center">
+              <Terminal className="w-4 h-4 text-[#A78BFA]" />
             </div>
             <span>{personalInfo.brandName}</span>
           </a>
-          <p className="text-xs text-[#6E3224] mt-2 max-w-xs">
+          <p className="text-xs text-[#343A46]/75 mt-2 max-w-xs">
             Interactive 3D Developer Portfolio built with React, Three.js, Tailwind CSS, and GSAP.
           </p>
         </div>
@@ -29,7 +29,7 @@ function Footer() {
             <li key={link.id}>
               <a
                 href={link.href}
-                className="text-[#6E3224] hover:text-[#D94F30] transition-colors"
+                className="text-[#343A46]/75 hover:text-[#A78BFA] transition-colors"
               >
                 {link.label}
               </a>
@@ -41,21 +41,21 @@ function Footer() {
         <a
           href="#home"
           aria-label="Scroll back to top"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFF9F2] border border-[#FF8066]/40 hover:border-[#D94F30] text-xs font-mono text-[#2B110B] hover:text-[#D94F30] transition-all"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9DDE5]/60 border border-[#D9DDE5] hover:border-[#A78BFA] text-xs font-mono text-[#343A46] hover:text-[#A78BFA] transition-all"
         >
           <span>Top</span>
-          <ArrowUp className="w-3.5 h-3.5 text-[#D94F30]" />
+          <ArrowUp className="w-3.5 h-3.5 text-[#A78BFA]" />
         </a>
       </div>
 
       {/* Bottom Copyright Bar */}
-      <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-[#FF8066]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E3224]">
+      <div className="max-w-7xl mx-auto mt-8 pt-8 border-t border-[#D9DDE5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#343A46]/75">
         <p>
           &copy; {currentYear} {personalInfo.name}. All rights reserved.
         </p>
         <p className="inline-flex items-center gap-1.5 font-mono">
           <span>Crafted with React, Three.js &</span>
-          <Heart className="w-3.5 h-3.5 text-[#D94F30] fill-[#D94F30]" />
+          <Heart className="w-3.5 h-3.5 text-[#A78BFA] fill-[#A78BFA]" />
         </p>
       </div>
     </footer>

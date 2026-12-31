@@ -124,7 +124,7 @@ function ProjectCard({ project, onOpenDetails }) {
           })`,
           transformStyle: "preserve-3d",
         }}
-        className={`group relative h-full rounded-2xl bg-[#FFF9F2]/90 border border-[#FF8066]/35 ${project.borderHover} transition-all duration-300 ease-out hover:-translate-y-1.5 backdrop-blur-md flex flex-col justify-between overflow-hidden shadow-xl shadow-[#D94F30]/10 hover:shadow-2xl hover:shadow-[#D94F30]/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30]`}
+        className={`group relative h-full rounded-2xl bg-[#D9DDE5]/45 border border-[#D9DDE5] ${project.borderHover} transition-all duration-300 ease-out hover:-translate-y-1.5 backdrop-blur-md flex flex-col justify-between overflow-hidden shadow-xl shadow-[#343A46]/10 hover:shadow-2xl hover:shadow-[#A78BFA]/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]`}
       >
         {/* Top Gradient Accent Strip */}
         <div
@@ -133,7 +133,7 @@ function ProjectCard({ project, onOpenDetails }) {
 
         <div>
           {/* Visual Preview Area (Real Image OR Custom Theme CSS Artwork) */}
-          <div className="relative h-52 w-full overflow-hidden border-b border-[#FF8066]/25 bg-[#FFF5E9]">
+          <div className="relative h-52 w-full overflow-hidden border-b border-[#D9DDE5] bg-[#F5F5F5]">
             {!imgError && project.image ? (
               <img
                 src={project.image}
@@ -151,15 +151,15 @@ function ProjectCard({ project, onOpenDetails }) {
             )}
 
             {/* Animated "View Project" Overlay */}
-            <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#2B110B]/70 via-[#2B110B]/20 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-              <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF5E9] text-[#D94F30] text-xs font-mono font-bold shadow-lg shadow-[#2B110B]/25 translate-y-3 group-hover:translate-y-0 group-focus-visible:translate-y-0 transition-transform duration-300">
+            <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#343A46]/70 via-[#343A46]/20 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+              <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5F5F5] text-[#343A46] text-xs font-mono font-bold shadow-lg shadow-[#343A46]/25 translate-y-3 group-hover:translate-y-0 group-focus-visible:translate-y-0 transition-transform duration-300">
                 <span>View Project</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#A78BFA]" />
               </span>
             </div>
 
             {/* Floating Project Number Badge */}
-            <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-md bg-[#FFF5E9]/90 border border-[#FF8066]/45 text-[11px] font-mono font-bold text-[#D94F30] backdrop-blur-md">
+            <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-md bg-[#F5F5F5]/90 border border-[#D9DDE5] text-[11px] font-mono font-bold text-[#343A46] backdrop-blur-md">
               #{project.number}
             </span>
           </div>
@@ -172,11 +172,11 @@ function ProjectCard({ project, onOpenDetails }) {
               {project.subtitle}
             </span>
 
-            <h3 className="text-2xl font-extrabold text-[#2B110B] group-hover:text-[#D94F30] transition-colors mb-2">
+            <h3 className="text-2xl font-extrabold text-[#343A46] group-hover:text-[#A78BFA] transition-colors mb-2">
               {project.title}
             </h3>
 
-            <p className="text-sm text-[#6E3224] leading-relaxed mb-5">
+            <p className="text-sm text-[#343A46]/75 leading-relaxed mb-5">
               {project.description}
             </p>
 
@@ -185,9 +185,9 @@ function ProjectCard({ project, onOpenDetails }) {
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF5E9] border border-[#FF8066]/35 text-xs font-mono text-[#2B110B]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F5F5F5] border border-[#D9DDE5] text-xs font-mono text-[#343A46]"
                 >
-                  <Code2 className="w-3 h-3 text-[#D94F30]" />
+                  <Code2 className="w-3 h-3 text-[#A78BFA]" />
                   {tech}
                 </span>
               ))}
@@ -200,7 +200,7 @@ function ProjectCard({ project, onOpenDetails }) {
           className="px-6 pb-6 pt-2"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="pt-4 border-t border-[#FF8066]/25 flex items-center gap-3">
+          <div className="pt-4 border-t border-[#343A46]/15 flex items-center gap-3">
             {/* GitHub Repository Button */}
             {hasGithub ? (
               <a
@@ -212,7 +212,7 @@ function ProjectCard({ project, onOpenDetails }) {
                 style={{
                   transform: `translate3d(${magneticOffset.github.x}px, ${magneticOffset.github.y}px, 0)`,
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[#FFF5E9] hover:bg-[#FF8066]/15 text-[#2B110B] hover:text-[#D94F30] border border-[#FF8066]/45 hover:border-[#D94F30] transition-all duration-200"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[#F5F5F5] hover:bg-[#A78BFA]/20 text-[#343A46] border border-[#D9DDE5] hover:border-[#A78BFA] transition-all duration-200"
               >
                 <GitHubIcon />
                 <span>GitHub Code</span>
@@ -226,7 +226,7 @@ function ProjectCard({ project, onOpenDetails }) {
                 style={{
                   transform: `translate3d(${magneticOffset.github.x}px, ${magneticOffset.github.y}px, 0)`,
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[#FFF5E9] text-[#6E3224] hover:text-[#D94F30] border border-[#FF8066]/35 hover:border-[#D94F30]/50 transition-all duration-200 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[#F5F5F5] text-[#343A46]/75 hover:text-[#343A46] border border-[#D9DDE5] hover:border-[#A78BFA] transition-all duration-200 cursor-pointer"
               >
                 <GitHubIcon />
                 <span>GitHub</span>
@@ -244,7 +244,7 @@ function ProjectCard({ project, onOpenDetails }) {
                 style={{
                   transform: `translate3d(${magneticOffset.live.x}px, ${magneticOffset.live.y}px, 0)`,
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-gradient-to-r from-[#D94F30] to-[#FF8066] text-[#FFF5E9] hover:opacity-95 transition-all duration-200 shadow-md shadow-[#D94F30]/20"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[#343A46] text-[#F5F5F5] hover:bg-[#A78BFA] hover:text-[#343A46] transition-all duration-200 shadow-md shadow-[#343A46]/15"
               >
                 <span>Live Demo</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ function ProjectCard({ project, onOpenDetails }) {
                 style={{
                   transform: `translate3d(${magneticOffset.live.x}px, ${magneticOffset.live.y}px, 0)`,
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-gradient-to-r from-[#D94F30]/90 to-[#FF8066]/90 hover:from-[#D94F30] hover:to-[#FF8066] text-[#FFF5E9] transition-all duration-200 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[#343A46] hover:bg-[#A78BFA] text-[#F5F5F5] hover:text-[#343A46] transition-all duration-200 cursor-pointer"
               >
                 <span>Live Demo</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -268,7 +268,7 @@ function ProjectCard({ project, onOpenDetails }) {
 
           {/* Helper Notice if user clicks a placeholder link before adding URL */}
           {linkNotice && (
-            <p className="mt-2.5 text-[11px] font-mono text-center text-[#D94F30] bg-[#FF8066]/15 border border-[#D94F30]/35 rounded-lg py-1 px-2">
+            <p className="mt-2.5 text-[11px] font-mono text-center text-[#343A46] bg-[#A78BFA]/20 border border-[#A78BFA]/45 rounded-lg py-1 px-2">
               {linkNotice}
             </p>
           )}
@@ -308,28 +308,28 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#FFF5E9] border-t border-[#FF8066]/25 overflow-hidden"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#F5F5F5] border-t border-[#D9DDE5] overflow-hidden"
     >
       {/* Ambient Background Glows */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-[#FF8066]/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-[#D94F30]/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/4 left-0 w-96 h-96 bg-[#A78BFA]/15 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-[#D9DDE5]/60 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF8066]/15 border border-[#FF8066]/45 text-[#D94F30] text-xs font-mono mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#D94F30]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/45 text-[#343A46] text-xs font-mono mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
             <span>Featured Work</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#2B110B]">
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#343A46]">
             Selected{" "}
-            <span className="bg-gradient-to-r from-[#D94F30] via-[#FF8066] to-[#D94F30] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#343A46] via-[#A78BFA] to-[#343A46] bg-clip-text text-transparent">
               Projects Showcase
             </span>
           </h2>
 
-          <p className="mt-4 text-[#6E3224] text-sm sm:text-base max-w-2xl">
+          <p className="mt-4 text-[#343A46]/75 text-sm sm:text-base max-w-2xl">
             A curated collection of interactive applications—click any project card to explore its full story, features, and architecture.
           </p>
         </div>
@@ -345,8 +345,8 @@ function Projects() {
                 onClick={() => setActiveFilter(tech)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer border ${
                   isActive
-                    ? "bg-gradient-to-r from-[#D94F30] to-[#FF8066] text-[#FFF5E9] border-transparent shadow-md shadow-[#D94F30]/20"
-                    : "bg-[#FFF9F2] text-[#6E3224] border-[#FF8066]/35 hover:text-[#D94F30] hover:border-[#D94F30]/50"
+                    ? "bg-[#343A46] text-[#F5F5F5] border-transparent shadow-md shadow-[#343A46]/15"
+                    : "bg-[#D9DDE5]/60 text-[#343A46]/80 border-[#D9DDE5] hover:text-[#343A46] hover:border-[#A78BFA]"
                 }`}
               >
                 {tech}

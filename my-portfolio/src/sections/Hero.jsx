@@ -7,14 +7,14 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#FFF5E9]"
+      className="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F5F5F5]"
     >
       {/* Background 3D Interactive Scene (Particles + Rings + Geometric Core) */}
       <HeroScene />
 
       {/* Ambient Gradient Glows (Background Depth) */}
-      <div className="absolute top-1/4 left-1/4 w-[450px] h-[450px] bg-[#FF8066]/15 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-[#D94F30]/10 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-[450px] h-[450px] bg-[#A78BFA]/20 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-[#D9DDE5]/60 rounded-full blur-[110px] pointer-events-none" />
 
       {/* Main 2-Column Hero Grid */}
       <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -22,26 +22,26 @@ function Hero() {
         {/* LEFT COLUMN: Intro, Headline, Bio & CTA Buttons (7 cols on desktop) */}
         <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
           {/* Top Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF8066]/15 border border-[#FF8066]/45 text-[#D94F30] text-xs font-mono mb-6 backdrop-blur-md shadow-lg shadow-[#D94F30]/10">
-            <Sparkles className="w-3.5 h-3.5 text-[#D94F30] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/45 text-[#343A46] text-xs font-mono mb-6 backdrop-blur-md shadow-lg shadow-[#A78BFA]/10">
+            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] animate-pulse" />
             <span>{personalInfo.heroBadge}</span>
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#2B110B] mb-4 leading-[1.1]">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#343A46] mb-4 leading-[1.1]">
             Hi, I&apos;m{" "}
-            <span className="bg-gradient-to-r from-[#D94F30] via-[#FF8066] to-[#D94F30] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#343A46] via-[#A78BFA] to-[#343A46] bg-clip-text text-transparent">
               {personalInfo.name}
             </span>
           </h1>
 
           {/* Professional Developer Headline */}
-          <p className="text-lg sm:text-xl font-medium text-[#D94F30] mb-4 max-w-2xl font-mono">
+          <p className="text-lg sm:text-xl font-medium text-[#343A46]/90 mb-4 max-w-2xl font-mono">
             {personalInfo.role}
           </p>
 
           {/* Short Biography */}
-          <p className="text-[#6E3224] text-sm sm:text-base max-w-xl mb-8 leading-relaxed">
+          <p className="text-[#343A46]/75 text-sm sm:text-base max-w-xl mb-8 leading-relaxed">
             {personalInfo.shortBio}
           </p>
 
@@ -49,7 +49,7 @@ function Hero() {
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-10">
             <a
               href="#projects"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-[#D94F30] to-[#FF8066] text-[#FFF5E9] hover:opacity-95 transition-all shadow-lg shadow-[#D94F30]/25 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-[#343A46] text-[#F5F5F5] hover:bg-[#A78BFA] hover:text-[#343A46] transition-all shadow-lg shadow-[#343A46]/20 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
             >
               <span>Explore Projects</span>
               <ArrowRight className="w-4 h-4" />
@@ -57,24 +57,24 @@ function Hero() {
 
             <a
               href="#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-[#FFF9F2]/90 border border-[#FF8066]/45 text-[#2B110B] hover:bg-[#FF8066]/15 hover:text-[#D94F30] hover:border-[#D94F30]/50 transition-all backdrop-blur-sm hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F30]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-[#D9DDE5]/70 border border-[#D9DDE5] text-[#343A46] hover:bg-[#A78BFA]/20 hover:border-[#A78BFA] transition-all backdrop-blur-sm hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
             >
               <span>Contact Me</span>
             </a>
           </div>
 
           {/* Quick Social Links Bar */}
-          <div className="flex items-center gap-4 text-[#6E3224]">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#6E3224]">
+          <div className="flex items-center gap-4 text-[#343A46]/75">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#343A46]/75">
               Connect:
             </span>
-            <div className="h-4 w-[1px] bg-[#FF8066]/40" />
+            <div className="h-4 w-[1px] bg-[#D9DDE5]" />
 
             {/* GitHub Icon */}
             <a
               href="#contact"
               aria-label="GitHub Profile"
-              className="p-2.5 rounded-lg bg-[#FFF9F2]/85 border border-[#FF8066]/40 hover:border-[#D94F30] hover:text-[#D94F30] transition-colors"
+              className="p-2.5 rounded-lg bg-[#D9DDE5]/60 border border-[#D9DDE5] hover:border-[#A78BFA] hover:text-[#A78BFA] transition-colors"
             >
               <svg
                 className="w-4 h-4 fill-current"
@@ -89,7 +89,7 @@ function Hero() {
             <a
               href="#contact"
               aria-label="LinkedIn Profile"
-              className="p-2.5 rounded-lg bg-[#FFF9F2]/85 border border-[#FF8066]/40 hover:border-[#D94F30] hover:text-[#D94F30] transition-colors"
+              className="p-2.5 rounded-lg bg-[#D9DDE5]/60 border border-[#D9DDE5] hover:border-[#A78BFA] hover:text-[#A78BFA] transition-colors"
             >
               <svg
                 className="w-4 h-4 fill-current"
@@ -104,7 +104,7 @@ function Hero() {
             <a
               href="#contact"
               aria-label="Email Me"
-              className="p-2.5 rounded-lg bg-[#FFF9F2]/85 border border-[#FF8066]/40 hover:border-[#D94F30] hover:text-[#D94F30] transition-colors"
+              className="p-2.5 rounded-lg bg-[#D9DDE5]/60 border border-[#D9DDE5] hover:border-[#A78BFA] hover:text-[#A78BFA] transition-colors"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -121,12 +121,12 @@ function Hero() {
       <a
         href="#about"
         aria-label="Scroll down to About section"
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-[#6E3224] hover:text-[#D94F30] transition-colors"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-[#343A46]/70 hover:text-[#A78BFA] transition-colors"
       >
         <span className="text-[10px] font-mono uppercase tracking-widest">
           Scroll
         </span>
-        <ChevronDown className="w-4 h-4 animate-bounce text-[#D94F30]" />
+        <ChevronDown className="w-4 h-4 animate-bounce text-[#A78BFA]" />
       </a>
     </section>
   );

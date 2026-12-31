@@ -18,9 +18,9 @@ export const projectsData = [
     // Jab aapke paas links hon, toh "" ke andar apna real URL paste kar dein (e.g. "https://github.com/...")
     githubUrl: "https://github.com/rajsingh65145-a11y/CHRONOS",
     liveUrl: "https://chronos-hazel-nine.vercel.app/",
-    accentGradient: "from-[#D94F30] via-[#FF8066] to-[#FFF5E9]",
-    borderHover: "hover:border-[#D94F30]/60",
-    badgeStyle: "bg-[#FF8066]/15 text-[#D94F30] border-[#FF8066]/45",
+    accentGradient: "from-[#343A46] via-[#A78BFA] to-[#D9DDE5]",
+    borderHover: "hover:border-[#A78BFA]/70",
+    badgeStyle: "bg-[#A78BFA]/15 text-[#343A46] border-[#A78BFA]/45",
     details: {
       overview:
         "CHRONOS is a futuristic, time-inspired web application built around precision visual indicators, responsive controls, and a cohesive interface aesthetic.",
@@ -50,9 +50,9 @@ export const projectsData = [
     image: "/images/projects/f1-hub.jpg",
     githubUrl: "https://github.com/rajsingh65145-a11y/F1-race-hub",
     liveUrl: "https://f1-race-hub-f1-hub-ho8h.vercel.app/",
-    accentGradient: "from-[#D94F30] via-[#FF8066] to-[#FFF5E9]",
-    borderHover: "hover:border-[#D94F30]/60",
-    badgeStyle: "bg-[#FF8066]/15 text-[#D94F30] border-[#FF8066]/45",
+    accentGradient: "from-[#343A46] via-[#A78BFA] to-[#D9DDE5]",
+    borderHover: "hover:border-[#A78BFA]/70",
+    badgeStyle: "bg-[#A78BFA]/15 text-[#343A46] border-[#A78BFA]/45",
     details: {
       overview:
         "F1-Hub is a motorsport-inspired web experience that brings racing telemetry aesthetics, bold typography, and structured navigation together in a fast React application.",
@@ -82,9 +82,9 @@ export const projectsData = [
     image: "/images/projects/ctet-quiz.jpg",
     githubUrl: "https://github.com/rajsingh65145-a11y/Ctet-Quiz",
     liveUrl: "https://ctet-quiz-f8rk.vercel.app/",
-    accentGradient: "from-[#FF8066] via-[#D94F30] to-[#FFF5E9]",
-    borderHover: "hover:border-[#D94F30]/60",
-    badgeStyle: "bg-[#FF8066]/15 text-[#D94F30] border-[#FF8066]/45",
+    accentGradient: "from-[#A78BFA] via-[#343A46] to-[#D9DDE5]",
+    borderHover: "hover:border-[#A78BFA]/70",
+    badgeStyle: "bg-[#A78BFA]/15 text-[#343A46] border-[#A78BFA]/45",
     details: {
       overview:
         "CTET Quiz is a focused educational practice platform created to help learners practice exam questions in a clean, distraction-free web environment.",
@@ -114,9 +114,9 @@ export const projectsData = [
     image: "/images/projects/quiz-competition.jpg",
     githubUrl: "https://github.com/rajsingh65145-a11y/Quiz-competition",
     liveUrl: "https://quiz-competition-mocha.vercel.app/",
-    accentGradient: "from-[#D94F30] via-[#FF8066] to-[#D94F30]",
-    borderHover: "hover:border-[#D94F30]/60",
-    badgeStyle: "bg-[#FF8066]/15 text-[#D94F30] border-[#FF8066]/45",
+    accentGradient: "from-[#343A46] via-[#A78BFA] to-[#343A46]",
+    borderHover: "hover:border-[#A78BFA]/70",
+    badgeStyle: "bg-[#A78BFA]/15 text-[#343A46] border-[#A78BFA]/45",
     details: {
       overview:
         "Quiz Competition is an interactive challenge and scoreboard web application designed to make competitive trivia and quiz sessions engaging and responsive.",
@@ -146,9 +146,9 @@ export const projectsData = [
     image: "/images/projects/productivity-dashboard.jpg",
     githubUrl: "https://github.com/rajsingh65145-a11y/Productivity-Dashboard",
     liveUrl: "https://productivitydashboard-pi-livid.vercel.app/",
-    accentGradient: "from-[#D94F30] via-[#FF8066] to-[#FFF5E9]",
-    borderHover: "hover:border-[#D94F30]/60",
-    badgeStyle: "bg-[#FF8066]/15 text-[#D94F30] border-[#FF8066]/45",
+    accentGradient: "from-[#343A46] via-[#A78BFA] to-[#D9DDE5]",
+    borderHover: "hover:border-[#A78BFA]/70",
+    badgeStyle: "bg-[#A78BFA]/15 text-[#343A46] border-[#A78BFA]/45",
     details: {
       overview:
         "Productivity Dashboard is a personal workspace and data interface system that organizes tasks, focus workflows, and summary cards into a unified dashboard.",
@@ -178,9 +178,9 @@ export const projectsData = [
     image: "/images/projects/blogify.jpg",
     githubUrl: "https://github.com/rajsingh65145-a11y/Portfolio",
     liveUrl: "https://blogging-5pzv.onrender.com/",
-    accentGradient: "from-[#D94F30] via-[#FF8066] to-[#D94F30]",
-    borderHover: "hover:border-[#D94F30]/60",
-    badgeStyle: "bg-[#FF8066]/15 text-[#D94F30] border-[#FF8066]/45",
+    accentGradient: "from-[#343A46] via-[#A78BFA] to-[#343A46]",
+    borderHover: "hover:border-[#A78BFA]/70",
+    badgeStyle: "bg-[#A78BFA]/15 text-[#343A46] border-[#A78BFA]/45",
     details: {
       overview:
         "Blogify is a modern publishing and blogging platform focused on creating, managing, and discovering articles through a clean editorial interface.",

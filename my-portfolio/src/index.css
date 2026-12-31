@@ -1,47 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #FFF5E9;
-  --surface-ivory: #FFF9F2;
-  --accent-coral: #FF8066;
-  --accent-burnt: #D94F30;
-  --text-primary: #2B110B;
-  --text-secondary: #6E3224;
-  --border-coral: rgba(255, 128, 102, 0.35);
-  --border-burnt: rgba(217, 79, 48, 0.35);
+  --bg-silver-mist: #F5F5F5;
+  --surface-ice-grey: #D9DDE5;
+  --accent-lavender: #A78BFA;
+  --text-graphite: #343A46;
+  --border-ice: rgba(217, 221, 229, 0.9);
+  --border-lavender: rgba(167, 139, 250, 0.45);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-ivory); /* Warm Ivory primary background */
-    color: var(--text-primary);
+    background-color: var(--bg-silver-mist); /* Silver Mist primary background */
+    color: var(--text-graphite);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: var(--bg-ivory);
-    color: var(--text-primary);
+    background-color: var(--bg-silver-mist);
+    color: var(--text-graphite);
     overflow-x: hidden;
   }
 }
 
-/* Custom warm scrollbar with Soft Coral & Burnt Orange accent */
+/* Custom minimal scrollbar with Ice Grey, Lavender & Graphite accent */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF5E9;
+  background: #F5F5F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FF8066;
+  background: #A78BFA;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D94F30;
+  background: #343A46;
 }
