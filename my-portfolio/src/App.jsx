@@ -12,7 +12,7 @@ function App() {
   useScrollAnimations();
 
   return (
-    <div className="min-h-screen bg-[#050508] text-slate-100 selection:bg-rose-500/30 selection:text-rose-200">
+    <div className="min-h-screen bg-[#FFF5E9] text-[#2B110B] selection:bg-[#FF8066]/30 selection:text-[#D94F30]">
       {/* Top Fixed Futuristic Navbar */}
       <Navbar />
 

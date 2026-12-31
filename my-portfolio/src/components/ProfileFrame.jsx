@@ -43,24 +43,24 @@ function ProfileFrame() {
           transformStyle: "preserve-3d",
         }}
       >
-        {/* 1. Ambient Crimson-Pink Back Glow */}
-        <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-rose-500/30 via-pink-500/20 to-transparent blur-2xl pointer-events-none" />
+        {/* 1. Ambient Soft Coral & Burnt Orange Back Glow */}
+        <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#FF8066]/35 via-[#D94F30]/20 to-transparent blur-2xl pointer-events-none" />
 
         {/* 2. Outer Animated Dashed Cyber Ring */}
         <div
-          className="absolute inset-0 rounded-full border border-dashed border-rose-500/35 animate-spin pointer-events-none"
+          className="absolute inset-0 rounded-full border border-dashed border-[#D94F30]/40 animate-spin pointer-events-none"
           style={{ animationDuration: "24s" }}
         />
 
         {/* 3. Middle Counter-Rotating Accent Ring */}
         <div
-          className="absolute inset-4 rounded-full border border-pink-500/25 border-t-rose-400/80 border-b-white/40 animate-spin pointer-events-none"
+          className="absolute inset-4 rounded-full border border-[#FF8066]/35 border-t-[#D94F30]/85 border-b-[#FFF5E9]/80 animate-spin pointer-events-none"
           style={{ animationDuration: "16s", animationDirection: "reverse" }}
         />
 
         {/* 4. Inner Glowing Frame Border */}
-        <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-gradient-to-br from-rose-500 via-pink-500 to-white/80 shadow-2xl shadow-rose-500/25">
-          <div className="w-full h-full rounded-full overflow-hidden bg-[#090910] relative flex items-center justify-center border-2 border-[#050508]">
+        <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-gradient-to-br from-[#D94F30] via-[#FF8066] to-[#FFF5E9] shadow-2xl shadow-[#D94F30]/25">
+          <div className="w-full h-full rounded-full overflow-hidden bg-[#FFF9F2] relative flex items-center justify-center border-2 border-[#FFF5E9]">
             {!imageError ? (
               <img
                 src={personalInfo.profileImage}
@@ -70,55 +70,55 @@ function ProfileFrame() {
               />
             ) : (
               /* Graceful Fallback agar public/images/profile.jpg abhi nahi mili */
-              <div className="flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-slate-900 to-[#050508] w-full h-full">
-                <div className="w-16 h-16 rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center mb-3 text-rose-400">
+              <div className="flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-[#FFF9F2] to-[#FFF5E9] w-full h-full">
+                <div className="w-16 h-16 rounded-2xl bg-[#FF8066]/20 border border-[#D94F30]/40 flex items-center justify-center mb-3 text-[#D94F30]">
                   <UserCheck className="w-8 h-8" />
                 </div>
-                <span className="text-sm font-bold text-white tracking-wide">
+                <span className="text-sm font-bold text-[#2B110B] tracking-wide">
                   {personalInfo.name}
                 </span>
-                <span className="text-[11px] font-mono text-rose-300/80 mt-1">
+                <span className="text-[11px] font-mono text-[#D94F30] mt-1">
                   Add photo at:
                 </span>
-                <code className="text-[10px] font-mono text-slate-400 bg-slate-900/90 px-2 py-0.5 rounded border border-slate-800 mt-1">
+                <code className="text-[10px] font-mono text-[#6E3224] bg-[#FFF5E9] px-2 py-0.5 rounded border border-[#FF8066]/40 mt-1">
                   public/images/profile.jpg
                 </code>
               </div>
             )}
 
             {/* Subtle inner vignette overlay for cinematic blend */}
-            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/15 pointer-events-none" />
+            <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-[#FFF5E9]/30 pointer-events-none" />
           </div>
         </div>
 
         {/* 5. Floating 3D Depth Tech Badges Around Portrait */}
         <div
-          className="absolute -top-2 right-4 sm:right-6 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-rose-500/40 text-xs font-mono text-rose-200 flex items-center gap-1.5 shadow-lg backdrop-blur-md"
+          className="absolute -top-2 right-4 sm:right-6 px-3 py-1.5 rounded-xl bg-[#FFF9F2]/95 border border-[#FF8066]/50 text-xs font-mono text-[#2B110B] flex items-center gap-1.5 shadow-lg shadow-[#D94F30]/10 backdrop-blur-md"
           style={{ transform: "translateZ(35px)" }}
         >
-          <Code2 className="w-3.5 h-3.5 text-rose-400" />
+          <Code2 className="w-3.5 h-3.5 text-[#D94F30]" />
           <span>React Dev</span>
         </div>
 
         <div
-          className="absolute bottom-8 -left-2 sm:left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-pink-500/40 text-xs font-mono text-pink-200 flex items-center gap-1.5 shadow-lg backdrop-blur-md"
+          className="absolute bottom-8 -left-2 sm:left-0 px-3 py-1.5 rounded-xl bg-[#FFF9F2]/95 border border-[#FF8066]/50 text-xs font-mono text-[#2B110B] flex items-center gap-1.5 shadow-lg shadow-[#D94F30]/10 backdrop-blur-md"
           style={{ transform: "translateZ(40px)" }}
         >
-          <Cpu className="w-3.5 h-3.5 text-pink-400" />
+          <Cpu className="w-3.5 h-3.5 text-[#D94F30]" />
           <span>3D Web UI</span>
         </div>
 
         {/* 6. Bottom Status Pill */}
         <div
-          className="absolute -bottom-3 px-4 py-1.5 rounded-full bg-[#0a0a12]/95 border border-rose-500/40 text-xs font-medium text-slate-200 flex items-center gap-2 shadow-xl backdrop-blur-md"
+          className="absolute -bottom-3 px-4 py-1.5 rounded-full bg-[#FFF9F2]/95 border border-[#D94F30]/40 text-xs font-medium text-[#2B110B] flex items-center gap-2 shadow-xl shadow-[#D94F30]/15 backdrop-blur-md"
           style={{ transform: "translateZ(45px)" }}
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span className="w-2 h-2 rounded-full bg-emerald-400 -ml-4" />
-          <span className="text-[11px] font-mono tracking-wide text-slate-200">
+          <span className="w-2 h-2 rounded-full bg-[#D94F30] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#D94F30] -ml-4" />
+          <span className="text-[11px] font-mono tracking-wide text-[#2B110B]">
             Open to Work
           </span>
-          <Sparkles className="w-3 h-3 text-rose-400" />
+          <Sparkles className="w-3 h-3 text-[#FF8066]" />
         </div>
       </div>
     </div>

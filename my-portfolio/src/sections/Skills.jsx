@@ -63,10 +63,10 @@ function SkillCard({ skill }) {
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transformStyle: "preserve-3d",
         }}
-        className={`group relative h-full rounded-2xl p-6 bg-slate-900/60 border transition-all duration-200 backdrop-blur-md flex flex-col justify-between overflow-hidden ${
+        className={`group relative h-full rounded-2xl p-6 bg-[#FFF9F2]/90 border transition-all duration-200 backdrop-blur-md flex flex-col justify-between overflow-hidden shadow-sm shadow-[#D94F30]/5 ${
           isLearning
-            ? "border-rose-500/40 hover:border-rose-400 shadow-lg shadow-rose-500/10"
-            : "border-slate-800/90 hover:border-rose-500/40"
+            ? "border-[#D94F30]/55 hover:border-[#D94F30] shadow-lg shadow-[#D94F30]/15"
+            : "border-[#FF8066]/35 hover:border-[#D94F30]/60"
         }`}
       >
         {/* Top Gradient Accent Bar */}
@@ -79,41 +79,41 @@ function SkillCard({ skill }) {
         <div>
           {/* Card Header: Icon + Floating Status Label */}
           <div className="flex items-center justify-between gap-3 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-pink-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 group-hover:scale-110 group-hover:border-rose-400 transition-all">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FF8066]/20 to-[#D94F30]/10 border border-[#FF8066]/45 flex items-center justify-center text-[#D94F30] group-hover:scale-110 group-hover:border-[#D94F30] transition-all">
               <SkillIcon id={skill.id} />
             </div>
 
             {isLearning ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-300">
-                <span className="w-2 h-2 rounded-full bg-rose-400 animate-ping" />
-                <span className="w-2 h-2 rounded-full bg-rose-400 -ml-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#D94F30]/15 border border-[#D94F30]/40 text-[#D94F30]">
+                <span className="w-2 h-2 rounded-full bg-[#D94F30] animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#D94F30] -ml-3.5" />
                 {skill.badge}
               </span>
             ) : (
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-slate-800/80 border border-slate-700/80 text-slate-300">
+              <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-[#FFF5E9] border border-[#FF8066]/40 text-[#6E3224]">
                 {skill.badge}
               </span>
             )}
           </div>
 
           {/* Skill Title & Description */}
-          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-rose-300 transition-colors">
+          <h3 className="text-xl font-bold text-[#2B110B] mb-2 group-hover:text-[#D94F30] transition-colors">
             {skill.name}
           </h3>
 
-          <p className="text-sm text-slate-400 leading-relaxed mb-6">
+          <p className="text-sm text-[#6E3224] leading-relaxed mb-6">
             {skill.description}
           </p>
         </div>
 
         {/* Bottom Practical Highlights Pills */}
-        <div className="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+        <div className="pt-4 border-t border-[#FF8066]/25 flex flex-wrap gap-2">
           {skill.highlights.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#08080f] border border-slate-800 text-xs font-mono text-slate-300 group-hover:border-rose-500/30 transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF5E9] border border-[#FF8066]/35 text-xs font-mono text-[#2B110B] group-hover:border-[#D94F30]/45 transition-colors"
             >
-              <CheckCircle2 className="w-3 h-3 text-rose-400 shrink-0" />
+              <CheckCircle2 className="w-3 h-3 text-[#D94F30] shrink-0" />
               {item}
             </span>
           ))}
@@ -127,27 +127,27 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050508] border-t border-rose-950/25 overflow-hidden"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#FFF5E9] border-t border-[#FF8066]/25 overflow-hidden"
     >
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-rose-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#FF8066]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-rose-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF8066]/15 border border-[#FF8066]/45 text-[#D94F30] text-xs font-mono mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#D94F30]" />
             <span>Technical Arsenal</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#2B110B]">
             My{" "}
-            <span className="bg-gradient-to-r from-rose-400 via-pink-400 to-white bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#D94F30] via-[#FF8066] to-[#D94F30] bg-clip-text text-transparent">
               Skills & Stack
             </span>
           </h2>
 
-          <p className="mt-4 text-slate-400 text-sm sm:text-base max-w-2xl">
+          <p className="mt-4 text-[#6E3224] text-sm sm:text-base max-w-2xl">
             Technologies I use to build responsive, interactive web applications—along with what I am currently learning next.
           </p>
         </div>

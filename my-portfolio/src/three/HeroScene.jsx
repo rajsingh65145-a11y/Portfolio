@@ -40,25 +40,25 @@ function HeroScene() {
     // TorusKnotGeometry ek futuristic twisted 3D shape banata hai
     const geometry = new THREE.TorusKnotGeometry(1.4, 0.38, 128, 32);
     const material = new THREE.MeshStandardMaterial({
-      color: 0xf43f5e, // Crimson Rose color
-      roughness: 0.25,
-      metalness: 0.85,
+      color: 0xff8066, // Soft Coral primary 3D color
+      roughness: 0.35,
+      metalness: 0.45,
       wireframe: false,
     });
     const torusKnot = new THREE.Mesh(geometry, material);
     scene.add(torusKnot);
 
-    // 5. LIGHTS: Red, Pink aur Ambient roshni taaki 3D depth aur shine dikhe
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    // 5. LIGHTS: Warm Ivory, Soft Coral aur Burnt Orange roshni taaki 3D depth aur shine dikhe
+    const ambientLight = new THREE.AmbientLight(0xfff5e9, 1.6);
     scene.add(ambientLight);
 
-    const roseLight = new THREE.PointLight(0xf43f5e, 35, 50);
-    roseLight.position.set(6, 6, 6);
-    scene.add(roseLight);
+    const coralLight = new THREE.PointLight(0xff8066, 35, 50);
+    coralLight.position.set(6, 6, 6);
+    scene.add(coralLight);
 
-    const pinkLight = new THREE.PointLight(0xec4899, 25, 50);
-    pinkLight.position.set(-6, -6, 4);
-    scene.add(pinkLight);
+    const burntOrangeLight = new THREE.PointLight(0xd94f30, 30, 50);
+    burntOrangeLight.position.set(-6, -6, 4);
+    scene.add(burntOrangeLight);
 
     // 6. ANIMATION LOOP (60 FPS Smooth Rotation + Floating Effect)
     let animationFrameId;
