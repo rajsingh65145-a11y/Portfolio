@@ -3,10 +3,10 @@ import {
   Clock,
   Gauge,
   BookOpenCheck,
-  Trophy,
+  Braces,
   LayoutDashboard,
   CheckCircle2,
-  Flame,
+  Send,
   FileText,
 } from "lucide-react";
 
@@ -133,33 +133,33 @@ export function CustomProjectArtwork({ themeKey, title }) {
         </div>
       );
 
-    case "competition":
+    case "apiforge":
       return (
         <div className="w-full h-full bg-[#E4EBDD] p-5 flex flex-col justify-between relative overflow-hidden">
           <div className="flex items-center justify-between z-10">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#B9C6B0]/60 border border-[#41644A]/35 text-[10px] font-mono text-[#26352A]">
-              <Trophy className="w-3 h-3 text-[#41644A]" />
-              LIVE ARENA
+              <Braces className="w-3 h-3 text-[#41644A]" />
+              API WORKSPACE
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#26352A]">
-              <Flame className="w-3 h-3 text-[#41644A]" /> STREAK x5
+            <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#41644A] font-semibold">
+              <Send className="w-3 h-3 text-[#41644A]" /> 200 OK
             </span>
           </div>
 
-          {/* Leaderboard / Score Comparison Mockup */}
+          {/* API Request & Response Mockup */}
           <div className="my-auto z-10 space-y-2">
             <div className="flex items-center justify-between p-2 rounded-lg bg-[#41644A]/15 border border-[#41644A]/45 text-xs font-mono">
-              <span className="text-[#26352A] font-bold">#1 Challenger</span>
-              <span className="text-[#41644A] font-bold">2,450 PTS</span>
+              <span className="text-[#26352A] font-bold">GET /api/v1/forge</span>
+              <span className="text-[#41644A] font-bold">READY</span>
             </div>
             <div className="flex items-center justify-between p-2 rounded-lg bg-[#B9C6B0]/40 border border-[#41644A]/20 text-xs font-mono">
-              <span className="text-[#26352A]/80">#2 Contender</span>
-              <span className="text-[#26352A]/80">2,180 PTS</span>
+              <span className="text-[#26352A]/80">POST /collections</span>
+              <span className="text-[#26352A]/80">JSON</span>
             </div>
           </div>
 
           <div className="flex items-center justify-between text-[10px] font-mono text-[#26352A]/75 z-10 border-t border-[#41644A]/20 pt-2.5">
-            <span>REAL-TIME SCOREBOARD</span>
+            <span>REQUEST &amp; TEST CLIENT</span>
             <span className="text-[#41644A] font-semibold">{title}</span>
           </div>
         </div>

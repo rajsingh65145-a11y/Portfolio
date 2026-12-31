@@ -48,10 +48,10 @@ function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md backdrop-saturate-150 ${
         isScrolled
-          ? "bg-[#41644A]/95 backdrop-blur-md border-b border-[#B9C6B0]/35 py-3 shadow-md shadow-[#26352A]/15"
-          : "bg-[#41644A] border-b border-[#B9C6B0]/20 py-5"
+          ? "bg-[#41644A]/80 border-b border-[#E4EBDD]/25 py-3 shadow-[inset_0_1px_0_rgba(228,235,221,0.2),0_8px_24px_-6px_rgba(38,53,42,0.2)]"
+          : "bg-[#41644A]/80 border-b border-[#E4EBDD]/15 py-5 shadow-[inset_0_1px_0_rgba(228,235,221,0.16),0_4px_16px_-6px_rgba(38,53,42,0.12)]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,7 +79,7 @@ function Navbar() {
           </a>
 
           {/* Center: Desktop Navigation Links */}
-          <ul className="hidden md:flex items-center gap-1 bg-[#26352A]/25 border border-[#E4EBDD]/20 rounded-full px-2 py-1.5 backdrop-blur-sm">
+          <ul className="hidden md:flex items-center gap-1 bg-[#26352A]/20 border border-[#E4EBDD]/20 rounded-full px-2 py-1.5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(228,235,221,0.14)]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -130,7 +130,7 @@ function Navbar() {
 
         {/* Responsive Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#41644A] border border-[#E4EBDD]/25 backdrop-blur-xl shadow-xl shadow-[#26352A]/25">
+          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#41644A]/88 border border-[#E4EBDD]/25 backdrop-blur-lg backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(228,235,221,0.18),0_12px_28px_-8px_rgba(38,53,42,0.25)]">
             <ul className="flex flex-col space-y-1.5">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;

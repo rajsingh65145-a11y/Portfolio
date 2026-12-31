@@ -103,35 +103,35 @@ export const projectsData = [
     },
   },
   {
-    id: "quiz-competition",
+    id: "api-forge",
     number: "04",
-    title: "Quiz Competition",
-    subtitle: "Interactive Challenge & Scoreboard System",
-    themeKey: "competition",
+    title: "APIForge",
+    subtitle: "API Development & Testing Platform",
+    themeKey: "apiforge",
     description:
-      "An engaging competition-oriented quiz experience featuring dynamic question states, interactive feedback, and an energetic visual layout.",
-    technologies: ["JavaScript", "React", "Tailwind CSS"],
-    image: "/images/projects/quiz-competition.jpg",
-    githubUrl: "https://github.com/rajsingh65145-a11y/Quiz-competition",
-    liveUrl: "https://quiz-competition-mocha.vercel.app/",
+      "A modern API development and testing platform designed to help developers create, manage, organize and test API requests through an intuitive interface.",
+    technologies: ["React", "TypeScript", "Vite"],
+    image: "/images/projects/api-forge.jpg",
+    githubUrl: "https://github.com/rajsingh65145-a11y/api-forge",
+    liveUrl: "https://api-forge-git-staging-rajsingh65145-2123s-projects.vercel.app/",
     accentGradient: "from-[#26352A] to-[#41644A]",
     borderHover: "hover:border-[#41644A]",
     badgeStyle: "bg-[#B9C6B0]/50 text-[#26352A] border-[#41644A]/35",
     details: {
       overview:
-        "Quiz Competition is an interactive challenge and scoreboard web application designed to make competitive trivia and quiz sessions engaging and responsive.",
+        "APIForge is a modern API development and testing platform built to help developers create, manage, organize, and test API requests through a clean, intuitive web interface.",
       problem:
-        "Static quiz forms lack the immediate feedback and visual energy needed to keep participants engaged in a competitive format.",
+        "Switching between fragmented tools or heavy desktop clients slows down everyday API testing and request organization during development.",
       features: [
-        "Dynamic question states with instant interactive feedback",
-        "Scoreboard-oriented layout highlighting participant progress",
-        "Responsive Tailwind CSS interface for desktop and mobile play",
-        "Clean React state management for smooth transitions between questions",
+        "Create and send API requests through a streamlined workspace",
+        "Organize and manage API requests cleanly in one place",
+        "Structured request and response inspection interface",
+        "Responsive React and TypeScript frontend built with Vite",
       ],
       role:
-        "Implemented the interactive quiz logic, dynamic feedback states, and responsive UI using JavaScript, React, and Tailwind CSS.",
+        "Designed and built the frontend API testing workspace using React, TypeScript, and Vite.",
       challenges:
-        "Keeping state transitions crisp during rapid user interactions; resolved by organizing clear component state and predictable UI feedback.",
+        "Keeping request creation, organization, and response inspection clear and responsive; solved with modular TypeScript components and clean UI hierarchy.",
     },
   },
   {

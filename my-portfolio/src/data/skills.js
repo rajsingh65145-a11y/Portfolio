@@ -1,4 +1,4 @@
-// Centralized Skills Data for Frontend & Backend Categories
+// Centralized Skills Data for Frontend, Backend, Databases & Tools/Platforms
 // Theme: Muted Sage (#B9C6B0), Soft Mint (#E4EBDD), Forest Green (#41644A), Deep Olive (#26352A)
 
 export const skillCategories = [
@@ -29,6 +29,31 @@ export const skillCategories = [
       { id: "nextjs", name: "Next.js" },
       { id: "redis", name: "Redis" },
       { id: "docker", name: "Docker" },
+    ],
+  },
+  {
+    id: "databases",
+    title: "Databases",
+    subtitle: "Data storage, management & caching technologies.",
+    countLabel: "4 Technologies",
+    skills: [
+      { id: "postgresql", name: "PostgreSQL" },
+      { id: "mysql", name: "MySQL" },
+      { id: "mongodb", name: "MongoDB" },
+      { id: "redis", name: "Redis" },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools & Platforms",
+    subtitle: "Development tools, API testing & deployment platforms.",
+    countLabel: "5 Technologies",
+    skills: [
+      { id: "docker", name: "Docker" },
+      { id: "postman", name: "Postman" },
+      { id: "swagger", name: "Swagger" },
+      { id: "vercel", name: "Vercel" },
+      { id: "vscode", name: "VS Code" },
     ],
   },
 ];

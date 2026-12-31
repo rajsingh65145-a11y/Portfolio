@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
-import { Sparkles, ChevronDown, Code2, Server } from "lucide-react";
+import { Sparkles, ChevronDown, Code2, Server, Database, Wrench } from "lucide-react";
 import { skillCategories } from "../data/skills";
 
 // Official technology logos / icons styled strictly within the portfolio palette
@@ -109,18 +109,68 @@ function TechLogo({ id }) {
           <rect x="9.5" y="6.5" width="2.5" height="2" />
         </svg>
       );
+    case "mysql":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 17c2.5-4 5.5-8 9.5-9.5 2-.7 4.2-.2 5.5 1.5-1.5 0-2.8.8-3.2 2 .8.5 1.8.6 2.7.3-.9 2-2.9 3.2-5 3.2-1.8 0-3.2-.6-4.5-1.3-1.4 1-2.8 2.4-5 3.8z" />
+          <circle cx="15.5" cy="9.5" r="0.6" fill="currentColor" />
+        </svg>
+      );
+    case "postman":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 14.5l6.5-6.5" />
+          <path d="M12.5 7.5h3.5v3.5" />
+          <circle cx="9.5" cy="14.5" r="1.5" fill="currentColor" />
+        </svg>
+      );
+    case "swagger":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 8.5c-1 0-1.5.6-1.5 1.5v1c0 .7-.5 1-1 1 .5 0 1 .3 1 1v1c0 .9.5 1.5 1.5 1.5" />
+          <path d="M14.5 8.5c1 0 1.5.6 1.5 1.5v1c0 .7.5 1 1 1-.5 0-1 .3-1 1v1c0 .9-.5 1.5-1.5 1.5" />
+          <circle cx="12" cy="12" r="0.8" fill="currentColor" />
+        </svg>
+      );
+    case "vercel":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 4L21 20H3L12 4Z" />
+        </svg>
+      );
+    case "vscode":
+      return (
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M17 3l4 2v14l-4 2-9-8.5L4 16l-1.5-1.2L6.8 12 2.5 9.2 4 8l4 3.5L17 3z" />
+          <path d="M17 3v18" />
+        </svg>
+      );
     default:
       return <Sparkles className="w-6 h-6" />;
   }
 }
 
+const categoryIconMap = {
+  frontend: Code2,
+  backend: Server,
+  databases: Database,
+  tools: Wrench,
+};
+
+const gridColsMap = {
+  frontend: "grid-cols-2 sm:grid-cols-3 md:grid-cols-6",
+  backend: "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7",
+  databases: "grid-cols-2 sm:grid-cols-4",
+  tools: "grid-cols-2 sm:grid-cols-3 md:grid-cols-5",
+};
+
 function SkillCategoryPanel({ category, isExpanded, onToggle }) {
   const gridRef = useRef(null);
-  const CategoryIcon = category.id === "frontend" ? Code2 : Server;
+  const CategoryIcon = categoryIconMap[category.id] || Code2;
   const gridColsClass =
-    category.id === "frontend"
-      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-6"
-      : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7";
+    gridColsMap[category.id] || "grid-cols-2 sm:grid-cols-3 md:grid-cols-4";
 
   useEffect(() => {
     if (!isExpanded || !gridRef.current) return;

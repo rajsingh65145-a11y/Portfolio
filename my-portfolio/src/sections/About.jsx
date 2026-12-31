@@ -5,18 +5,18 @@ function About() {
   const journeyCards = [
     {
       icon: Code2,
-      title: "Frontend Foundations",
-      text: "Started with HTML, CSS, and JavaScript—focusing on clean layouts, responsive design, and interactive browser logic.",
+      title: "01. Frontend Development",
+      text: "Started with HTML, CSS and JavaScript and progressed into React and TypeScript. I enjoy creating responsive interfaces, reusable components and interactive user experiences with modern frontend technologies.",
     },
     {
       icon: Layers,
-      title: "React & Modern UI",
-      text: "Built modular, reusable component architectures with React and Tailwind CSS to create fast, scalable user interfaces.",
+      title: "02. Backend & Database Development",
+      text: "Exploring the backend side of web development with Node.js and Express.js. Working with databases like MongoDB and PostgreSQL, along with Redis, to understand API development, data management and backend architecture.",
     },
     {
       icon: Rocket,
-      title: "3D Web & Node.js Journey",
-      text: "Currently exploring immersive Three.js experiences on the frontend while learning Node.js to grow into a full-stack developer.",
+      title: "03. Creative Web & Continuous Learning",
+      text: "Beyond traditional web development, I enjoy experimenting with Three.js, interactive animations and immersive 3D web experiences. My goal is to continuously improve my development skills and build scalable, meaningful real-world applications.",
     },
   ];
 
@@ -72,7 +72,7 @@ function About() {
                   {personalInfo.name}
                 </h3>
                 <p className="text-sm text-[#26352A]/80 mt-0.5">
-                  {personalInfo.role}
+                  {personalInfo.about.role}
                 </p>
               </div>
 
@@ -96,7 +96,7 @@ function About() {
               <div className="p-4 rounded-xl bg-[#41644A] border border-[#41644A] flex items-center gap-3">
                 <Compass className="w-5 h-5 text-[#E4EBDD] shrink-0" />
                 <p className="text-xs sm:text-sm text-[#E4EBDD] font-medium">
-                  {personalInfo.availability}
+                  {personalInfo.about.availability}
                 </p>
               </div>
             </div>

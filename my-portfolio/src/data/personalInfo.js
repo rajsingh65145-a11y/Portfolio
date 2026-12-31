@@ -16,23 +16,26 @@ export const personalInfo = {
 
   about: {
     subtitle: "My Developer Journey",
-    heading: "Passionate About Clean Code & Interactive Interfaces",
+    role: "Full Stack Developer",
+    availability: "Open to Internships & Full Stack Development Opportunities",
+    heading: "Passionate About Building Modern & Impactful Web Experiences",
     paragraphs: [
-      "Hello! I am a frontend developer passionate about turning ideas into interactive, user-friendly web applications. My journey started with core web fundamentals—HTML, CSS, and JavaScript—and quickly evolved into building dynamic component-driven interfaces with React.",
-      "I enjoy working on real-world projects that combine clean UI architecture, smooth animations, and practical problem-solving. Currently, I am sharpening my skills in Node.js for backend development while exploring Three.js and modern 3D web interactions.",
+      "Hello! I'm Harsh Singh, a Full Stack Developer passionate about building modern, interactive and user-friendly web applications.",
+      "My journey started with web fundamentals like HTML, CSS and JavaScript, which led me to explore React and modern frontend development. Over time, I expanded my skills into backend development, working with Node.js, Express.js and databases to understand how complete web applications are designed and built.",
+      "I enjoy turning ideas into functional products by combining clean code, thoughtful UI design, efficient backend architecture and practical problem-solving. I love learning new technologies and building projects that solve real-world problems.",
     ],
     highlights: [
       {
         label: "Core Focus",
-        value: "React & Modern Frontend UI",
+        value: "Full Stack Web Development | React | Node.js",
       },
       {
-        label: "Currently Learning",
-        value: "Node.js & 3D Web (Three.js)",
+        label: "Currently Exploring",
+        value: "Three.js & Immersive 3D Web Experiences",
       },
       {
         label: "Goal",
-        value: "Building Impactful Real-World Web Apps",
+        value: "Building Scalable, Interactive & Impactful Web Applications",
       },
     ],
   },
