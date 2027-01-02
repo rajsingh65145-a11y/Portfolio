@@ -4,7 +4,7 @@ import { personalInfo, navLinks } from "../data/personalInfo";
 function Footer() {
   const currentYear = new Date().getFullYear();
 
-  return (    
+  return (      
     <footer className="bg-[#41644A] border-t border-[#26352A]/20 py-12 px-4 sm:px-6 lg:px-8 text-[#E4EBDD]">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         {/* Left: Brand Identity */}

@@ -117,21 +117,21 @@ function About() {
             </div>
 
             {/* 3 Visual Storytelling Journey Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 items-stretch">
               {journeyCards.map((card) => {
                 const IconComponent = card.icon;
                 return (
                   <div
                     key={card.title}
-                    className="group p-5 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20 hover:border-[#41644A] transition-all duration-300 hover:-translate-y-1 shadow-sm shadow-[#26352A]/10"
+                    className="group h-full flex flex-col p-4 rounded-2xl bg-[#E4EBDD] border border-[#41644A]/20 hover:border-[#41644A] transition-all duration-300 hover:-translate-y-1 shadow-sm shadow-[#26352A]/10"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#B9C6B0]/45 border border-[#41644A]/25 flex items-center justify-center text-[#41644A] mb-3 group-hover:bg-[#41644A] group-hover:text-[#E4EBDD] group-hover:border-[#41644A] transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-[#B9C6B0]/45 border border-[#41644A]/25 flex items-center justify-center text-[#41644A] mb-2.5 shrink-0 group-hover:bg-[#41644A] group-hover:text-[#E4EBDD] group-hover:border-[#41644A] transition-colors">
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <h4 className="text-base font-bold text-[#26352A] mb-1.5">
+                    <h4 className="text-base font-bold text-[#26352A] mb-1.5 sm:min-h-[3rem] leading-snug">
                       {card.title}
                     </h4>
-                    <p className="text-xs text-[#26352A]/80 leading-relaxed">
+                    <p className="text-xs text-[#26352A]/80 leading-relaxed flex-1">
                       {card.text}
                     </p>
                   </div>
